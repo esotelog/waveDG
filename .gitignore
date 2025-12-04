@@ -1,0 +1,10 @@
+# Ignore build artifacts and output
+vtk/
+build/
+CMakeFiles/
+.vscode/
+CMakeCache.txt
+waveDG_log.txt
+waveDG_exe
+Makefile
+*.cmake

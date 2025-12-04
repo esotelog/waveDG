@@ -1,0 +1,59 @@
+# For assigning coordinates: Assume a reference mesh from 0.0 to 1.0 in all coordinates. 2D y =0.0 is at the top and y=1.0 at the bottom
+subsection Medium
+   set vp = 2200
+   set vs = 1500
+   set rho = 1600
+
+   # horizontal fracture position: double 0.0 (top) to 1.0 (bottom)
+   set yfrac = 0.6
+end
+
+subsection Source
+   # source time function: 1 (Ricker), 2 (Brune)
+   set stf_type = 1
+
+   # fo = central frequency(Ricker), = 1/rise time (Brune)
+   set fo =30
+
+   #source radius
+   set source_rad = 2.5
+
+   #Moment tensor
+   set M11 = 1.0
+   set M12 = 0.0
+   set M22 = 1.0
+
+   #source location (loc_z not used if the problem is 2d)
+   #double coord from 0.0 to 1.0 
+   set loc_x = 0.0
+   set loc_y = 0.0
+   set loc_z = 0.0 
+end
+
+subsection Discretization
+   #total time factor: total_time=tfactor*source_duration()
+   set tfactor = 0.1
+
+   #mesh: number of samples per min wavelength (int)
+   set nsamples = 12
+   
+   #mesh: meshsize (side length) = meshscaling * max wavelength
+   set meshscaling = 0.5
+
+   #mesh: number of samples per source diameter (int)
+   set sourcesampling = 5
+
+   #mesh: number of gradual refinements away for the source (int)
+   set nlayers =3
+end
+
+subsection FEM
+   # dimensionality
+   set dim = 2
+
+   # shape function polynomial degree
+   set p_degree = 2
+
+   # DG penalty double
+   set penalty = 2.0
+end
